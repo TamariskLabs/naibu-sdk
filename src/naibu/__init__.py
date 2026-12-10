@@ -15,6 +15,7 @@ Async:
 from ._version import __version__
 from .async_client import AsyncNaibuClient
 from .auth import ApiKeyAuth, AuthProvider, OAuth2ClientCredentials
+from .browser_auth import BrowserLoginAuth
 from .client import NaibuClient
 from .exceptions import (
     NaibuAPIError,
@@ -41,6 +42,7 @@ __all__ = [  # noqa: RUF022 - grouped by category for readability
     "AuthProvider",
     "ApiKeyAuth",
     "OAuth2ClientCredentials",
+    "BrowserLoginAuth",
     # Models
     "Customer",
     "Product",

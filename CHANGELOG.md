@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Optional PySide6 desktop example with browser sign-in, a responsive user-details
+  display, and SDK-session cleanup on close. Install with `.[desktop]`.
+- The browser sign-in redirect page is now a white, Naibu-branded HTML page
+  with success, cancelled and error states. The logo is bundled and the page
+  loads no external resources.
+- `BrowserLoginAuth` for desktop/CLI browser sign-in with reCAPTCHA, PKCE and a
+  bounded loopback callback. Supports sync/async login, automatic rotating-token
+  refresh and SDK-session logout. Credentials remain in memory.
+
+### Changed
+
+- Correct the default API origin to `https://api.naibu.io`.
+- Removed the "Naibu SDK sign-in" footer from the browser redirect page.
+
 ## [0.1.0] - 2026-11-09
 
 ### Added

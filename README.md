@@ -23,6 +23,7 @@ clients, automatic retries, typed exceptions, and transparent pagination.
 - 🔄 **Sync & async** clients sharing the same API surface
 - 🔐 **Pluggable auth**: API key / bearer token and OAuth2 client-credentials
   (with automatic token refresh)
+- Browser-based user sign-in with reCAPTCHA and PKCE for desktop/CLI applications
 - ♻️ **Automatic retries** with exponential backoff + jitter for transient errors
 - 🧯 **Typed exceptions** mapped from HTTP status codes
 - 📄 **Auto-pagination** — iterate every record without managing cursors
@@ -95,6 +96,35 @@ client = NaibuClient(
 # or set NAIBU_CLIENT_ID / NAIBU_CLIENT_SECRET / NAIBU_TOKEN_URL / NAIBU_SCOPE
 ```
 
+### Browser sign-in (desktop/CLI)
+
+```python
+from naibu import BrowserLoginAuth, NaibuClient
+
+auth = BrowserLoginAuth().login()  # opens the system browser for sign-in/reCAPTCHA
+with NaibuClient(auth=auth, base_url=auth.base_url) as client:
+    user = client.request("GET", "/sdk/me")
+
+auth.logout()  # revokes this SDK session, not the browser session
+```
+
+For async applications use `await auth.async_login()`, pass the provider to
+`AsyncNaibuClient`, and call `await auth.async_logout()` when desired.
+No client secret or trusted-client reCAPTCHA bypass key is required.
+See [Authentication](docs/authentication.md) for the flow and limitations.
+
+For a Qt window with a **Sign in** button and a user-details display, run the
+[desktop example](examples/browser_login.py) from the repository root:
+
+```bash
+python -m pip install -e ".[desktop]"
+python examples/browser_login.py
+```
+
+The SDK opens the system browser and handles the redirect. The window stays
+responsive and fetches `/sdk/me` after sign-in. Set `NAIBU_BASE_URL` to override
+the default server origin. Closing the window revokes the SDK session.
+
 ### Environment variables
 
 | Variable             | Purpose                              |
@@ -127,7 +157,7 @@ except NaibuAPIError as e:
 
 | Option          | Default                   | Description                       |
 | --------------- | ------------------------- | --------------------------------- |
-| `base_url`      | `https://api.naibu.com`   | API base URL                      |
+| `base_url`      | `https://api.naibu.io`    | API base URL                      |
 | `timeout`       | `30.0`                    | Per-request timeout (seconds)     |
 | `max_retries`   | `3`                       | Retries for transient failures    |
 | `default_headers` | `{}`                    | Headers added to every request    |

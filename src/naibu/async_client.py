@@ -11,6 +11,7 @@ import httpx
 from ._internal.response import parse_json, raise_for_status
 from ._internal.retry import backoff_delay, parse_retry_after, should_retry
 from ._version import __version__
+from .browser_auth import BrowserLoginAuth
 from .config import ClientConfig
 from .exceptions import NaibuConnectionError, NaibuTimeoutError
 from .resources.customers import AsyncCustomersResource
@@ -59,6 +60,10 @@ class AsyncNaibuClient:
             token_url=token_url,
             scope=scope,
         )
+        if isinstance(self.config.auth, BrowserLoginAuth):
+            self.config.auth.validate_url(
+                str(http_client.base_url) if http_client is not None else self.config.base_url
+            )
         self._owns_http = http_client is None
         self._http = http_client or httpx.AsyncClient(
             base_url=self.config.base_url,
@@ -111,6 +116,8 @@ class AsyncNaibuClient:
     ) -> Any:
         """Send a request and return the parsed JSON body."""
         url = path if path.startswith("http") else f"/{path.lstrip('/')}"
+        if isinstance(self.config.auth, BrowserLoginAuth):
+            self.config.auth.validate_url(str(self._http.base_url.join(url)))
         attempt = 0
         while True:
             try:

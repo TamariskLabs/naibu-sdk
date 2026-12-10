@@ -12,7 +12,7 @@ from naibu.exceptions import NaibuConfigError
 def test_resolve_with_api_key() -> None:
     config = ClientConfig.resolve(api_key="sk_test")
     assert isinstance(config.auth, ApiKeyAuth)
-    assert config.base_url == "https://api.naibu.com"
+    assert config.base_url == "https://api.naibu.io"
 
 
 def test_resolve_strips_trailing_slash() -> None:

@@ -42,6 +42,10 @@ docs = [
     "mkdocs>=1.5",
     "mkdocs-material>=9.5",
 ]
+desktop = [
+    "PySide6>=6.5",
+    "qasync>=0.27",
+]
 
 [project.urls]
 Homepage = "https://github.com/TamariskLabs/naibu-sdk"

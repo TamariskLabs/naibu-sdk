@@ -13,7 +13,7 @@ from typing import Optional
 from .auth import ApiKeyAuth, AuthProvider, OAuth2ClientCredentials
 from .exceptions import NaibuConfigError
 
-DEFAULT_BASE_URL = "https://api.naibu.com"
+DEFAULT_BASE_URL = "https://api.naibu.io"
 DEFAULT_TIMEOUT = 30.0
 DEFAULT_MAX_RETRIES = 3
 DEFAULT_USER_AGENT = "naibu-python"
